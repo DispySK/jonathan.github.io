@@ -51,10 +51,11 @@ export const projects = [
     status: "In progress",
     summary:
       "Take a photo or PDF of your notes and get flashcards and a quiz back. " +
-      "Study the cards with spaced repetition, like Anki.",
+      "Study the cards with spaced repetition, like Anki." +
+      "I am using free hosting, so the first load can take about a minute.",
     tags: ["Ruby on Rails", "Hotwire", "SQLite", "AI"],
     links: {
-      demo: null,
+      demo: "https://snapcards.onrender.com",
       repo: "https://github.com/DispySK/snapcards",
     },
     caseStudy: {
