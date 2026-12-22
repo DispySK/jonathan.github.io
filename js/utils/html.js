@@ -25,3 +25,5 @@ export function render(element, safeHtml) {
   if (!(safeHtml instanceof SafeHtml)) throw new TypeError('render() only accepts html`` output');
   element.innerHTML = safeHtml.value;
 }
+
+export const icon = (name) => html`<svg class="icon" aria-hidden="true"><use href="#i-${name}"></use></svg>`;

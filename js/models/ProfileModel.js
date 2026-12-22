@@ -6,8 +6,8 @@ export class ProfileModel {
   }
 
   get hero() {
-    const { name, headline, intro, status, location } = this.#data;
-    return { name, headline, intro, status, location, photo: this.#data.photo ?? null, actions: this.#heroActions() };  
+    const { name, headline, intro, status } = this.#data;
+    return { name, headline, intro, status, photo: this.#data.photo ?? null, actions: this.#heroActions() };  
   }
 
   get about() {
@@ -32,8 +32,10 @@ export class ProfileModel {
 
   #heroActions() {
     const email = this.#data.links.find((link) => link.label === 'Email');
+    const resume = this.resume;
     return [
       { label: 'See projects', href: '#projects', primary: true },
+      ...(resume ? [{ label: 'Download CV', href: resume.href, primary: false, download: true }] : []),
       ...(email ? [{ label: 'Email me', href: email.href, primary: false }] : []),
     ];
   }
