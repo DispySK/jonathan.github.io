@@ -5,7 +5,7 @@ export class HeroView {
     this.root = root;
   }
 
-  render({ name, headline, intro, status, location, actions, photo }) {
+  render({ name, headline, intro, status, actions, photo }) {
   render(
     this.root,
     html`
@@ -15,7 +15,7 @@ export class HeroView {
           <p class="hero__headline">${headline}</p>
           <p class="hero__intro">${intro}</p>
           <p class="hero__actions">${actions.map(actionLink)}</p>
-          <p class="hero__status">${status} Based in ${location}.</p>
+          <p class="hero__status">${status}</p>
         </div>
         ${photo ? portrait(photo, name) : ''}
       </div>
@@ -30,5 +30,5 @@ const portrait = (src, name) => html`
   </figure>
 `;
 
-const actionLink = ({ label, href, primary }) =>
-  html`<a class="button${primary ? ' button--primary' : ''}" href="${href}">${label}</a>`;
+const actionLink = ({ label, href, primary, download }) =>
+  html`<a class="button${primary ? ' button--primary' : ''}" href="${href}"${download ? html` download` : ''}>${label}</a>`;

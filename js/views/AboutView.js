@@ -15,7 +15,7 @@ export class AboutView {
           <article class="job">
             <h3>${job.role}, ${job.org}</h3>
             <p class="job__period">${job.period}</p>
-            <p>${job.summary}</p>
+            ${job.summary.map((p) => html`<p>${p}</p>`)}
           </article>
         `
       )}`

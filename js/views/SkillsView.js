@@ -13,7 +13,7 @@ export class SkillsView {
           (group) => html`
             <div class="skills__group">
               <dt>${group.group}</dt>
-              <dd>${group.items.join(', ')}</dd>
+              ${group.items.map((item) => html`<dd>${item}</dd>`)}
             </div>
           `
         )}

@@ -1,3 +1,5 @@
+import { html, icon, render } from '../utils/html.js';
+
 export class ThemeView {
   constructor(button, root = document.documentElement) {
     this.button = button;
@@ -7,7 +9,10 @@ export class ThemeView {
   render(theme) {
     this.root.dataset.theme = theme;
     const next = theme === 'dark' ? 'light' : 'dark';
-    this.button.textContent = `${next[0].toUpperCase()}${next.slice(1)} theme`;
+    render(
+      this.button,
+      html`${icon(next === 'light' ? 'sun' : 'moon')}<span>${next === 'light' ? 'Light' : 'Dark'} theme</span>`
+    );
   }
 
   onToggle(handler) {
