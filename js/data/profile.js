@@ -9,9 +9,10 @@ export const profile = {
     "Outside of work I play chess and guitar.",
 
   about: [
-    "I like to know how something works before I change it, so I read the code first.",
-    "When I want to learn a language, I build something with it and put it online. " +
-      "Then something breaks and I have to find out why.",
+    "I grew up in Kysucké Nové Mesto, a small town in Slovakia.",
+    "Most things I build start with something that annoys me. If an app is full of ads or has a daily limit, " +
+      "I'd rather build my own and make it work the way I like.",
+    "Right now I'm learning Dutch, and in February I start a minor in cybersecurity.",
   ],
 
   experience: [
@@ -117,13 +118,13 @@ export const projects = [
         "The Rails app sends your page to Gemini and gets cards and quiz questions back as JSON. " +
         "An algorithm called SM-2 decides when you see each card again.",
       decisions: [
-        "The Gemini key stays on the server, so nobody can read it in the browser.",
+        "The Gemini key stays on the server, so nobody can read it in the browser of course.",
         "Gemini has to answer in a fixed JSON shape, and the app checks that before it saves anything.",
         "There are no accounts yet. You get a signed cookie, and you only see your own decks.",
         "There is a daily limit on scans, per visitor and for the whole app, so nobody can use up my API key.",
         "The tests are in Minitest, and GitHub Actions also runs RuboCop and Brakeman.",
       ],
-      next: "User accounts. I also want to move the Gemini call to a background job.",
+      next: "User accounts",
     },
   },
 ];
