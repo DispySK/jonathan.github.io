@@ -9,9 +9,6 @@
   --mark-blue: #1f5fae;
   --mark-green: #1d8a4a;
   --mark-yellow: #f2c100;
-  --band: #1f3d2f;
-  --on-band: #e9f0ea;
-  --on-band-muted: #b9cdbf;
 }
 
 [data-theme='light'] {
@@ -52,7 +49,7 @@ html {
 
 body {
   margin: 0;
-  background: var(--bg) var(--contours) center top / 1600px auto repeat-y;
+  background: var(--bg) var(--contours) center top / max(1600px, 100%) auto repeat-y;
   color: var(--fg);
   font-family: var(--body);
   font-size: 1.0625rem;
@@ -338,15 +335,6 @@ a:hover {
   color: var(--muted);
 }
 
-.section--band {
-  max-width: none;
-  margin-bottom: var(--section);
-  padding-block: var(--section);
-  padding-inline: max(var(--gutter), calc((100% - var(--page)) / 2 + var(--gutter)));
-  background: var(--band);
-  color: var(--on-band);
-}
-
 .filters {
   display: flex;
   flex-wrap: wrap;
@@ -568,12 +556,15 @@ a:hover {
   grid-template-columns: repeat(3, 1fr);
   gap: clamp(1.5rem, 4vw, 3rem);
   margin: clamp(2rem, 4vw, 3rem) 0 0;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-top: 0.4rem solid var(--mark-yellow);
 }
 
 .skills dt {
   padding-bottom: 0.75rem;
-  border-bottom: 1px solid rgb(233 240 234 / 0.22);
-  color: var(--mark-yellow);
+  border-bottom: 1px solid var(--line);
   font-family: var(--heading);
   font-weight: 800;
   font-size: 1.2rem;
@@ -583,8 +574,13 @@ a:hover {
 .skills dd {
   margin: 0;
   padding-block: 0.6rem;
-  border-bottom: 1px solid rgb(233 240 234 / 0.12);
-  color: var(--on-band-muted);
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.skills dd:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
 }
 
 .contact__links {
